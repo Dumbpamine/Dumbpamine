@@ -46,7 +46,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding-top:96px;padding-bottom:104px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;min-height:min(calc(100vh - 110px),820px);padding-top:72px;padding-bottom:80px;pointer-events:none}
+.hero .wrap a{pointer-events:auto}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.webgl-ready .hero-mark{visibility:hidden}
+.hint{margin:28px 0 0;font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.no-webgl .hint,html:not(.webgl-ready) .hint{display:none}
 h1{margin:20px 0 24px;font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:.04em;font-weight:700}
 h1 span{color:var(--red)}
 .lede{margin:0 0 40px;max-width:560px;color:var(--muted);font-size:16px}
@@ -80,9 +85,14 @@ section{padding:96px 0;border-bottom:1px solid var(--line)}
 h2{margin:12px 0 16px;font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:.02em}
 .sec-intro{max-width:640px;color:var(--muted);margin:0 0 48px}
 
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1000px}
 .card{display:flex;flex-direction:column;gap:14px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px;transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card{transform-style:preserve-3d;will-change:transform;position:relative}
+.card>*{transform:translateZ(30px)}
+.card .tag,.card h3{transform:translateZ(50px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,11,11,.18),transparent 55%);opacity:0;transition:opacity .2s}
+a.card:hover{border-color:var(--red)}
+a.card:hover::after{opacity:1}
 .card .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .card h3{margin:0;font-size:20px;letter-spacing:.02em}
 .card p{margin:0;color:var(--muted);font-size:14px}
@@ -93,13 +103,18 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 .card.feat{border-color:#3a0a0a;background:linear-gradient(180deg,#140303 0%,var(--panel) 60%)}
 
 .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.principles div{padding:28px 24px 0 0}
+.principles{perspective:900px}
+.principles div{padding:28px 24px 0 0;transform:rotateX(35deg) translateY(40px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.principles.in div{transform:none;opacity:1}
+.principles.in div:nth-child(2){transition-delay:.1s}.principles.in div:nth-child(3){transition-delay:.2s}.principles.in div:nth-child(4){transition-delay:.3s}
 .principles .n{font-size:12px;color:var(--red)}
 .principles h4{margin:8px 0;font-size:16px}
 .principles p{margin:0;color:var(--muted);font-size:14px}
 
 .gh{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.term{background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13px;overflow:hidden}
+.gh{perspective:1200px}
+.term{transform:rotateY(-14deg) rotateX(6deg);transform-style:preserve-3d;box-shadow:-30px 40px 80px rgba(255,11,11,.08),0 30px 60px rgba(0,0,0,.8);transition:transform .4s;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13px;overflow:hidden}
+.term:hover{transform:rotateY(-4deg) rotateX(2deg)}
 .term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:var(--off)}
 .term .bar i:first-child{background:var(--red)}
@@ -123,13 +138,16 @@ footer a:hover{color:var(--text)}
 @media (max-width:900px){
   .hero .wrap,.gh{grid-template-columns:1fr}
   .hero-mark{order:-1;width:140px;justify-self:start}
+  .hero .wrap{padding-top:330px!important;min-height:0}
+  .webgl-ready .hero-mark{display:none}
+  .term{transform:none}
   .grid3{grid-template-columns:1fr}
   .principles{grid-template-columns:1fr 1fr}
   .links a:not(.btn){display:none}
   .hero .wrap{padding-top:56px;padding-bottom:72px}
   section{padding:72px 0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.principles div{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -153,6 +171,7 @@ footer a:hover{color:var(--text)}
 
 <main id="top">
   <div class="hero">
+    <canvas id="hero3d" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
         <p class="label"><b>●</b> Live · Gratis · Open source</p>
@@ -162,6 +181,7 @@ footer a:hover{color:var(--text)}
           <a class="btn btn-lg" href="https://dumbpamine.github.io/idx-quant-terminal/">Buka Terminal <span class="k">GO</span></a>
           <a class="btn btn-ghost" href="#produk">Lihat semua produk</a>
         </div>
+        <p class="hint">Gerakkan kursor · arahkan ke kubus · klik untuk memutar</p>
       </div>
       <div class="hero-mark" aria-hidden="true">
         <div class="mark"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
@@ -280,6 +300,20 @@ footer a:hover{color:var(--text)}
     <a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+/* 3D tilt kartu */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+}
+/* animasi masuk prinsip */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.2}).observe(document.querySelector('.principles'));
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="hero3d.js"></script>
 </body>
 </html>

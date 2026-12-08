@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dumbpamine — Terminal kuantitatif untuk investor Indonesia</title>
-<meta name="description" content="Dumbpamine membangun terminal kuantitatif gratis bergaya Bloomberg: saham BEI, crypto, dan makro global. Data, bukan dopamin.">
+<meta name="description" content="Dumbpamine membangun terminal kuantitatif gratis: saham BEI, crypto, dan makro global. Data, bukan dopamin.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Dumbpamine">
 <meta property="og:description" content="Terminal kuantitatif untuk investor Indonesia. Data, bukan dopamin.">
@@ -43,10 +43,17 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .ghost:hover{color:var(--text);border-color:var(--text)}
 
 /* hero */
-.hero{padding:112px 0 96px}
-.hero .mark{width:56px;margin-bottom:48px}
-h1{margin:0 0 24px;font-size:clamp(36px,6.4vw,64px);line-height:1.05;letter-spacing:.02em;font-weight:700}
+.hero{position:relative;padding:104px 0 96px}
+.spot{position:relative;display:flex;align-items:center;gap:clamp(20px,4vw,40px);margin-bottom:56px}
+.spot::before{content:"";position:absolute;left:-14%;top:50%;width:min(760px,120%);aspect-ratio:2/1;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(255,11,11,.16),transparent);pointer-events:none;z-index:-1}
+.spot .mark{width:clamp(84px,12vw,132px);flex-shrink:0}
+.spot .mark i.on{animation:on 4.5s ease-in-out infinite}
+.spot .mark i.on:nth-child(2){animation-delay:.15s}.spot .mark i.on:nth-child(4){animation-delay:.3s}.spot .mark i.on:nth-child(6){animation-delay:.45s}.spot .mark i.on:nth-child(8){animation-delay:.6s}.spot .mark i.on:nth-child(9){animation-delay:.75s}
+@keyframes on{0%,100%{box-shadow:0 0 0 rgba(255,11,11,0)}50%{box-shadow:0 0 22px rgba(255,11,11,.55)}}
+.word{margin:0;font-size:clamp(34px,7.4vw,84px);line-height:1;letter-spacing:.06em;font-weight:700}
+h1{margin:0 0 20px;font-size:clamp(22px,3.2vw,32px);line-height:1.2;font-weight:700}
 h1 span{color:var(--red)}
+@media (prefers-reduced-motion:reduce){.spot .mark i.on{animation:none}}
 .lede{margin:0 0 40px;max-width:600px;color:var(--muted);font-size:15px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
 
@@ -127,7 +134,7 @@ footer a:hover{color:var(--text)}
       <div class="links">
         <a href="#produk">Produk</a>
         <a href="#prinsip">Prinsip</a>
-        <a href="#github">GitHub</a>
+        <a href="#kode">Kode</a>
         <a class="btn btn-sm" href="https://dumbpamine.github.io/idx-quant-terminal/">Buka Terminal</a>
       </div>
     </nav>
@@ -136,9 +143,12 @@ footer a:hover{color:var(--text)}
 
 <main id="top" class="wrap">
   <div class="hero">
-    <div class="mark" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
+    <div class="spot">
+      <div class="mark" role="img" aria-label="Logo Dumbpamine"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div>
+      <p class="word">DUMBPAMINE</p>
+    </div>
     <h1>Data, bukan <span>dopamin.</span></h1>
-    <p class="lede">Dumbpamine membangun terminal kuantitatif bergaya Bloomberg untuk investor Indonesia: money flow saham BEI, sinyal masuk dan keluar, arus modal crypto, hingga rezim makro global. Gratis, open source, dan diperbarui otomatis.</p>
+    <p class="lede">Dumbpamine membangun terminal kuantitatif untuk investor Indonesia: money flow saham BEI, sinyal masuk dan keluar, arus modal crypto, hingga rezim makro global. Gratis, open source, dan diperbarui otomatis.</p>
     <div class="cta">
       <a class="btn btn-lg" href="https://dumbpamine.github.io/idx-quant-terminal/">Buka Terminal <span class="arr">→</span></a>
       <a class="ghost" href="#produk">Lihat semua produk</a>
@@ -191,7 +201,7 @@ footer a:hover{color:var(--text)}
         <p class="meta">Makro global · 100+ aset termasuk IHSG</p>
         <p>Dashboard makro lintas aset yang memperbarui dirinya sesuai jadwal rilis data.</p>
         <ul class="feat">
-          <li>Likuiditas Fed &amp; global</li>
+          <li>Likuiditas bank sentral &amp; global</li>
           <li>Positioning, narasi &amp; rezim</li>
           <li>Forecast probabilistik + Kelly</li>
           <li>Alokasi aset &amp; proyeksi jangka panjang</li>
@@ -206,21 +216,21 @@ footer a:hover{color:var(--text)}
       <p class="intro">Pasar penuh keputusan yang digerakkan dopamin: FOMO, rumor, dan tebakan. Kami menggantinya dengan angka yang bisa diuji.</p>
       <div class="princ">
         <div><h4>Terukur</h4><p>Setiap sinyal punya aturan jelas, diuji dengan backtest dan track record.</p></div>
-        <div><h4>Terbuka</h4><p>Kode dan metodologi ada di GitHub. Tidak ada kotak hitam.</p></div>
+        <div><h4>Terbuka</h4><p>Kode dan metodologi bisa dibaca siapa saja. Tidak ada kotak hitam.</p></div>
         <div><h4>Lokal</h4><p>Dibuat untuk pasar Indonesia: fraksi harga, lot 100, ARA/ARB, jam bursa WIB.</p></div>
         <div><h4>Gratis</h4><p>Tanpa server dan tanpa langganan. Buka di browser atau pasang di HP.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="row" id="github">
+  <section class="row" id="kode">
     <p class="label"><b>03</b>Open source</p>
     <div>
-      <p class="intro">Data ditarik dan model dihitung otomatis oleh GitHub Actions, lalu dipublikasikan ke GitHub Pages.</p>
+      <p class="intro">Data ditarik dan model dihitung otomatis sesuai jadwal, lalu langsung dipublikasikan. Semua kode sumber Dumbpamine terbuka.</p>
       <ul class="repos">
         <li><a href="https://github.com/Dumbpamine/idx-quant-terminal" target="_blank" rel="noopener">Dumbpamine/idx-quant-terminal <span>saham &amp; crypto ↗</span></a></li>
         <li><a href="https://github.com/Dumbpamine/Macro-Terminal" target="_blank" rel="noopener">Dumbpamine/Macro-Terminal <span>makro global ↗</span></a></li>
-        <li><a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">github.com/Dumbpamine <span>semua repo ↗</span></a></li>
+        <li><a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">Dumbpamine <span>semua repositori ↗</span></a></li>
       </ul>
     </div>
   </section>
@@ -235,7 +245,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <span>© <span id="y">2026</span> Dumbpamine</span>
     <span>Bukan rekomendasi investasi. Model bisa salah. Selalu cek ulang sebelum mengambil keputusan.</span>
-    <a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">Kode sumber ↗</a>
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>

@@ -21,6 +21,7 @@ html{font-size:16px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:0.875rem;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:70rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
 @media (min-width:1280px){body{font-size:0.9375rem}}
 
@@ -126,6 +127,35 @@ section.row{display:grid;grid-template-columns:11.25rem 1fr;gap:2.5rem;padding:4
 .close{padding:6rem 0;border-top:1px solid var(--line);text-align:center}
 .close h2{margin:0 0 1.75rem;font-size:clamp(1.375rem,3vw,1.875rem);font-weight:700}
 
+.about p{margin:0 0 1rem;max-width:40rem}
+.about p.muted{color:var(--muted)}
+.about .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 2rem;margin:2rem 0 2.5rem;padding:1.25rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .facts div{font-size:0.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.about .facts b{display:block;margin-top:0.25rem;font-size:1.125rem;letter-spacing:0;text-transform:none;color:var(--text);font-weight:500}
+.method{margin:0;padding:0;list-style:none}
+.method li{display:grid;grid-template-columns:13rem 1fr;gap:1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.method li:first-child{padding-top:0}
+.method h4{margin:0;font-size:0.875rem}
+.method h4 small{display:block;margin-top:0.25rem;font-size:0.6875rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.method p{margin:0;color:var(--muted);font-size:0.8125rem}
+.method code{font-family:inherit;color:var(--text);background:#111;padding:0.05rem 0.35rem;border-radius:2px;font-size:0.78rem}
+.warn{border-left:2px solid var(--red);padding:0.25rem 0 0.25rem 1.5rem}
+.warn p{margin:0 0 0.875rem;color:var(--muted);font-size:0.8125rem;max-width:42rem}
+.warn p:first-child{color:var(--text);font-size:0.9375rem;font-weight:500}
+.warn p:last-child{margin-bottom:0}
+.wl{max-width:34rem;margin:0 auto}
+.wl p.sub{margin:-0.75rem 0 1.75rem;color:var(--muted)}
+.wl form{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center}
+.wl input,.wl select{font:inherit;font-size:0.875rem;color:var(--text);background:#0A0A0A;border:1px solid #2A2A2A;border-radius:3px;padding:0.875rem 1rem;outline:none}
+.wl input{flex:1 1 15rem;min-width:0}
+.wl input:focus,.wl select:focus{border-color:var(--red)}
+.wl button{font:inherit;border:0;cursor:pointer}
+.wl .note{margin:1rem 0 0;font-size:0.75rem;color:var(--dim);min-height:1.2em}
+.wl .note.ok{color:var(--text)}
+.wl .note.err{color:var(--red)}
+.close .alt{display:inline-block;margin-top:2.5rem;font-size:0.75rem;color:var(--muted)}
+.close .alt a{border-bottom:1px solid var(--dim)}
+.close .alt a:hover{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:1.75rem 0 2.5rem;font-size:0.6875rem;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem}
 footer a:hover{color:var(--text)}
@@ -141,6 +171,10 @@ footer a:hover{color:var(--text)}
   .lede{max-width:none}
   section.row{grid-template-columns:1fr;gap:1.25rem;padding:3rem 0}
   .feat,.princ{grid-template-columns:1fr}
+  .about .facts{grid-template-columns:1fr 1fr}
+  .method li{grid-template-columns:1fr;gap:0.5rem}
+  .wl select{flex:1 1 100%}
+  .wl .btn{flex:1 1 100%;justify-content:center}
   .prod-head{flex-direction:column;gap:0.125rem}
   #chart{height:12.5rem}
   .qstats{grid-template-columns:repeat(3,1fr)}
@@ -159,8 +193,9 @@ footer a:hover{color:var(--text)}
       </a>
       <div class="links">
         <a href="#produk">Produk</a>
-        <a href="#prinsip">Prinsip</a>
-        <a href="#kode">Kode</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#metodologi">Metodologi</a>
+        <a href="#waitlist">Waitlist</a>
         <a class="btn btn-sm" href="https://dumbpamine.github.io/idx-quant-terminal/">Buka Terminal</a>
       </div>
     </nav>
@@ -238,10 +273,16 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
-  <section class="row" id="prinsip">
-    <p class="label"><b>02</b>Prinsip</p>
+  <section class="row about" id="tentang">
+    <p class="label"><b>02</b>Tentang</p>
     <div>
-      <p class="intro">Pasar penuh keputusan yang digerakkan dopamin: FOMO, rumor, dan tebakan. Kami menggantinya dengan angka yang bisa diuji.</p>
+      <p>Dumbpamine adalah studio riset kuantitatif independen dari Indonesia. Kami membangun terminal data pasar yang biasanya hanya dimiliki institusi, lalu membukanya gratis untuk investor ritel.</p>
+      <p class="muted">Namanya adalah pengingat: pasar penuh keputusan yang digerakkan dopamin, seperti FOMO, rumor, dan tebakan. Kami menggantinya dengan angka yang bisa diuji, aturan yang tertulis, dan track record yang tidak pernah ditulis ulang.</p>
+      <div class="facts">
+        <div>Terminal<b>3</b></div>
+        <div>Cakupan<b>BEI · Crypto · Makro</b></div>
+        <div>Biaya<b>Rp0</b></div>
+      </div>
       <div class="princ">
         <div><h4>Terukur</h4><p>Setiap sinyal punya aturan jelas, diuji dengan backtest dan track record.</p></div>
         <div><h4>Terbuka</h4><p>Kode dan metodologi bisa dibaca siapa saja. Tidak ada kotak hitam.</p></div>
@@ -251,8 +292,23 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
+  <section class="row" id="metodologi">
+    <p class="label"><b>03</b>Metodologi</p>
+    <div>
+      <p class="intro">Semua angka di terminal dihitung dari data harga dan volume publik dengan rumus yang tertulis. Ringkasnya:</p>
+      <ul class="method">
+        <li><h4>Money flow<small>Saham BEI</small></h4><p>Arus dana harian = <code>CLV × nilai transaksi</code>, dengan CLV = posisi harga penutupan di rentang high–low. Dijumlah 1, 5, dan 20 hari, lalu dikonfirmasi dengan CMF-20, MFI-14, OBV, dan lonjakan volume untuk menandai akumulasi atau distribusi.</p></li>
+        <li><h4>Sinyal masuk &amp; keluar<small>Saham BEI</small></h4><p>Sinyal BUY muncul hanya jika semua syarat lolos: momentum, inflow, likuiditas, dan rezim pasar. Aturannya sama persis dengan yang diuji di backtest. Setiap sinyal datang dengan zona beli, stop loss, trailing stop, TP1/TP2, dan rasio risk:reward.</p></li>
+        <li><h4>Position sizing<small>Manajemen risiko</small></h4><p>Jumlah lot = <code>(modal × risiko per transaksi) ÷ jarak ke stop loss</code>, dibulatkan ke lot 100 dan fraksi harga BEI, dengan batas bobot per saham dan sektor serta eksposur total yang mengikuti rezim pasar.</p></li>
+        <li><h4>Harga wajar<small>Fundamental</small></h4><p>DCF arus kas bebas dibandingkan dengan EV/EBITDA, PER, dan PBV rata-rata sektor. Asumsi WACC dan pertumbuhan bisa diubah, lengkap dengan tabel sensitivitas.</p></li>
+        <li><h4>Rezim &amp; forecast<small>Makro</small></h4><p>Rezim pasar dibaca dengan model Markov tersembunyi 3 state yang hanya memakai data sampai hari itu. Beberapa model probabilitas digabung, diperkecil ke arah base rate, lalu diubah menjadi ukuran posisi dengan Kelly fraksional (¼).</p></li>
+        <li><h4>Validasi<small>Semua terminal</small></h4><p>Backtest walk-forward dengan jeda antar periode supaya tidak ada kebocoran data masa depan. Setiap sinyal dan forecast dicatat saat itu juga, lalu dinilai otomatis setelah jatuh tempo. Catatan ini tidak pernah diubah.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="row" id="kode">
-    <p class="label"><b>03</b>Open source</p>
+    <p class="label"><b>04</b>Open source</p>
     <div>
       <p class="intro">Data ditarik dan model dihitung otomatis sesuai jadwal, lalu langsung dipublikasikan. Semua kode sumber Dumbpamine terbuka.</p>
       <ul class="repos">
@@ -263,20 +319,47 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
-  <div class="close">
-    <h2>Siap berhenti menebak?</h2>
-    <a class="btn btn-lg" href="https://dumbpamine.github.io/idx-quant-terminal/">Buka Terminal <span class="arr">→</span></a>
+  <section class="row" id="disclaimer">
+    <p class="label"><b>05</b>Disclaimer</p>
+    <div class="warn">
+      <p>Semua konten Dumbpamine adalah informasi dan edukasi, bukan saran untuk membeli, menjual, atau menahan efek atau aset kripto apa pun.</p>
+      <p>Dumbpamine bukan penasihat investasi, manajer investasi, maupun perantara pedagang efek yang memiliki izin dari Otoritas Jasa Keuangan (OJK). Kami tidak mengelola dana, tidak menerima titipan, dan tidak pernah menawarkan imbal hasil tertentu.</p>
+      <p>Sinyal, harga wajar, dan forecast dihasilkan model statistik yang bisa salah. Kinerja masa lalu, termasuk hasil backtest, tidak menjamin hasil di masa depan. Investasi saham dan aset kripto berisiko tinggi, termasuk kehilangan seluruh modal.</p>
+      <p>Setiap keputusan investasi sepenuhnya tanggung jawab Anda. Lakukan riset sendiri dan bila perlu konsultasikan dengan penasihat berizin OJK.</p>
+    </div>
+  </section>
+
+  <div class="close" id="waitlist">
+    <div class="wl">
+      <h2>Gabung waitlist.</h2>
+      <p class="sub">Dapat kabar pertama saat ada terminal, fitur, atau riset baru. Tanpa spam.</p>
+      <form id="wl-form" data-endpoint="" data-mailto="" novalidate>
+        <label class="sr" for="wl-email">Email</label>
+        <input id="wl-email" name="email" type="email" placeholder="email@kamu.com" autocomplete="email" required>
+        <label class="sr" for="wl-int">Minat</label>
+        <select id="wl-int" name="minat">
+          <option value="semua">Semua</option>
+          <option value="saham">Saham BEI</option>
+          <option value="crypto">Crypto</option>
+          <option value="makro">Makro</option>
+        </select>
+        <button class="btn btn-lg" type="submit">Daftar <span class="arr">→</span></button>
+      </form>
+      <p class="note" id="wl-note" role="status"></p>
+    </div>
+    <p class="alt">Atau langsung <a href="https://dumbpamine.github.io/idx-quant-terminal/">buka terminal →</a></p>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Dumbpamine</span>
-    <span>Bukan rekomendasi investasi. Model bisa salah. Selalu cek ulang sebelum mengambil keputusan.</span>
+    <a href="#disclaimer">Bukan saran jual/beli. Baca disclaimer.</a>
     <a href="https://github.com/Dumbpamine" target="_blank" rel="noopener">Kode sumber ↗</a>
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 <script src="chart.js"></script>
+<script src="waitlist.js"></script>
 </body>
 </html>
